@@ -148,7 +148,7 @@ q('#p-copy').addEventListener('click',function(){
 function onChange(e){
  var inRev=e.target.closest&&e.target.closest('#p-rev');
  if(!inRev){var c=q('#p-rc');if(c.checked){c.checked=false}}
- if(e.target.closest&&e.target.closest('#i-prof'))render();
+ if(/^p-/.test(e.target.id||'')||(e.target.closest&&e.target.closest('#i-prof')))render();
  renderRec();revState()}
 host.addEventListener('input',onChange);host.addEventListener('change',onChange);
 render();renderRec();revState();

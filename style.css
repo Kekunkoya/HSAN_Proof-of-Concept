@@ -87,3 +87,6 @@ section .pill.w{background:#fef3c7;color:var(--warn)}
 .grid>.kpi{border:1px solid var(--ac-l,var(--g4));background:var(--ac-s,var(--g5));border-radius:8px;padding:8px 10px}
 a{color:#1d4ed8}a:visited{color:#6d28d9}
 footer{background:linear-gradient(90deg,var(--c-ind-s),var(--c-ag-s),var(--c-dev-s),var(--c-hh-s));border-top:3px solid var(--c-ag-l)}
+
+@media(max-width:700px){#p-hh table,#p-dev table{display:block;overflow-x:auto;max-width:100%}}
+@media(max-width:700px){.g2>*,.row2>*{min-width:0}select,input[type=number]{max-width:100%}#ih-out table{display:block;overflow-x:auto;max-width:100%}}
