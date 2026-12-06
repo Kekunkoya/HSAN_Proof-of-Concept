@@ -1,26 +1,15 @@
-# HSAN Proof of Concept v15 (final)
+# HSAN Proof of Concept (final)
 
-## New in v15
-- The label "211" is now "Housing Agency" everywhere on the page (Individual tab form, result, tabs, notes, Developer tab text). Variable names in code are unchanged.
-- No score changed. The 211-based (now Housing Agency) prediction and the situation score give the same numbers as v14: 15 test cases match the Python export (largest absolute difference 1.7e-16).
-- The Individual tab does not show an HSAN score. It shows the situation score and the Housing Agency prediction. The HSAN score is the STGNN + opinion-dynamics score and is a county-level result. Neither Individual-tab score is called the HSAN score.
-- The data source is still the Pennsylvania 211 interaction file supplied by the researcher; only the on-screen name changed. Data-use approval for that file is still pending.
-- The Intake examples menu is replaced by three buttons: First-time caller, Returning caller, and Reset. The values filled are the same as before (invented, for demonstration).
-- Some older notes below still say "211"; they describe v13 and v14.
 
----
 
-# HSAN Proof of Concept v14 (Individual tab redesign; "211" is called "Housing Agency" in v15)
-
-## New in v14
 The Individual tab is rebuilt as three steps: Intake, Result, Review. The computation code is unchanged from v13.
 
 - One shared intake form. County, income, and household size are entered once and feed both scores (before, the situation form and the 211 form repeated them).
 - A sticky status strip shows the situation band and score, the 90-day 211 score (with its multiple of the training average and the model used), and the review status.
-- A persistent two-block result, each block labeled: situation score (0 to 100, design assumptions, untuned) and 211 crisis-flag estimate at 30, 60, 90, 180, and 365 days (model estimate).
-- The 211 horizon chart is auto-scaled with a training-average tick and "x" multiples. It replaces the v13 fixed 0 to 33% capped bar.
+- A persistent two-block result, each block labeled: situation score (0 to 100, design assumptions, untuned) and Agency crisis-flag estimate at 30, 60, 90, 180, and 365 days (model estimate).
+- The Agency horizon chart is auto-scaled with a training-average tick and "x" multiples. It replaces the v13 fixed 0 to 33% capped bar.
 - A "Suggested next step" line and a Go to review button.
-- "Why this result" tabs (keyboard navigable): Situation score, 211 prediction (what-if bars), County context, History, Social what-if.
+- "Why this result" tabs (keyboard navigable): Situation score, Agency prediction (what-if bars), County context, History, Social what-if.
 - Review step holds the draft help text, copy button, and staff sign-off. Sign-off clears when any input changes.
 - Examples menu: first-time caller, returning caller with an eviction notice, and reset.
 - Long warnings and model text moved into "Read before use" and "More about the model" disclosures.
@@ -137,7 +126,7 @@ An optional card at the bottom of the Individual tab (`ind-profile.js`). It reco
 - Each tab has its own accent color (Individual teal, Agency blue, Developer purple, Household magenta). The risk-band colors (Low, Moderate, High, Urgent) and the amber warning boxes keep their meaning and were not changed. Colors are in the last block of `style.css`.
 - Hosting on GitHub Pages: the site is plain static files with relative paths and no build step. Put the contents of this folder at the repository root (or in `/docs`), then Settings > Pages > Deploy from a branch > select the branch and folder. Open `index.html` locally to test first.
 
-## Opinion-dynamics what-if (individual tab, new in v7)
+## Opinion-dynamics what-if 
 - Code: `od-individual.js`. Card at the bottom of the Individual tab; documented in Developer section 9.
 - Model: Friedkin-Johnsen update with optional bounded confidence and an action threshold (4 on a 1-5 scale, untuned).
 - Illustration only: all parameters are set by the user, none are fitted, and no housing help-seeking cohort has validated it.
