@@ -1,4 +1,4 @@
-/* HSAN PoC v15: individual 30, 60, 90, 180 and 365-day prediction from Housing Agency interaction data.
+/* HSAN PoC : individual 30, 60, 90, 180 and 365-day prediction from Housing Agency interaction data.
    Best model overall: full-history XGBoost (used when the contact-history fields are filled and the county is listed); intake-only XGBoost is the fallback. Neither is the HSAN score. Runs in the browser; nothing is stored or sent. */
 (function(){
 'use strict';
