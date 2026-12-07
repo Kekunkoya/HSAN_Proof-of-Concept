@@ -1,4 +1,4 @@
-/* HSAN PoC v15: Individual tab layout (Intake, Result, Review) */
+/* HSAN PoC : Individual tab layout (Intake, Result, Review) */
 #p-ind{--i14-nav:46px}
 .i14-title{margin:0 0 6px}
 .i14-steps{list-style:none;display:flex;gap:10px;margin:0 0 10px;padding:0;flex-wrap:wrap}
