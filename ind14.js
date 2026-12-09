@@ -1,4 +1,4 @@
-/* HSAN PoC v15: redesigned Individual tab (Intake, Result, Review).
+/* HSAN PoC v15: redesigned Agency case view (Intake, Result, Review).
    One shared form feeds both existing engines (the five-domain situation score in app.js and the Housing Agency XGBoost
    horizon model in ind-horizon.js). Existing nodes are moved, not copied, so every id, listener and calculation
    is unchanged. Nothing here changes a model or a number. Runs in the browser; nothing is stored or sent. */
@@ -40,7 +40,7 @@ function grp(title,ids){var d=document.createElement('div');d.className='i14-grp
  var w=document.createElement('div');w.className='i14-chks';ids.forEach(function(i){w.appendChild(W[i])});d.appendChild(w);return d}
 function det(title,cls){var d=document.createElement('details');d.className='i14-det '+(cls||'');var s=document.createElement('summary');s.textContent=title;d.appendChild(s);var b=document.createElement('div');b.className='i14-detbody';d.appendChild(b);return d}
 
-var host_html='<h2 class="i14-title">Individual screening</h2>'+
+var host_html='<h2 class="i14-title">Agency case view: screening</h2>'+
 '<ol class="i14-steps"><li><b>1. Intake</b><span>Enter what is known.</span></li><li><b>2. Result</b><span>Two separate scores, each labeled.</span></li><li><b>3. Review</b><span>Staff confirm the draft help.</span></li></ol>'+
 '<div class="warn i14-warn"><b>Screening aid for staff, not a decision.</b> A trained person must review every result. Nothing you enter is stored or sent.</div>'+
 '<details class="i14-read"><summary>Read before use: what the two scores are, and their limits</summary><div class="i14-readbody" id="i14-read"></div></details>'+

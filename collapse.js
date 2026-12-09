@@ -2,7 +2,7 @@
    Moves existing nodes (no cloning), so ids, events and data bindings are unchanged. Runs last. */
 (function(){
 'use strict';
-var PANELS=['p-ag','p-hh','p-dev'],SKIP=/(^|\s)(card|grid|scroll|kpi|warn|row2|g2)(\s|$)/;
+var PANELS=['p-ag','hh-core','p-dev'],SKIP=/(^|\s)(card|grid|scroll|kpi|warn|row2|g2)(\s|$)/;
 function isH(e,l){return e.nodeType===1&&(l?e.tagName===l:/^H[23]$/.test(e.tagName))}
 function build(container,top,openFirstOnly){
  var kids=Array.prototype.slice.call(container.children);
@@ -31,7 +31,7 @@ function toolbar(P){
  P.insertBefore(t,P.firstChild);
 }
 PANELS.forEach(function(id){var P=document.getElementById(id);if(!P)return;
- build(P,true,id==='p-hh'||id==='p-dev');
+ build(P,true,id==='hh-core'||id==='p-dev');
  if(P.querySelectorAll('details.sec').length>1)toolbar(P);
 });
 function openFor(el){for(var p=el&&el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true}

@@ -1,15 +1,72 @@
-# HSAN Proof of Concept (final)
+# HSAN Proof of Concept v17
+
+## New in v17: tabs restructured by who uses them
+| Tab | Who | Content |
+|---|---|---|
+| 1. Household app (public) | A person or household | Own answers, lookalike screening from public Census Household Pulse data, county HSAN card, "share with an agency" mock-up (design only) |
+| 2. Agency case view (staff) | Agency staff | Situation score, Housing Agency prediction, homelessness-flag baseline, human sign-off, case log, optional loader for a shared household summary |
+| 3. County dashboard | Managers and grant writers | County HSAN score, rank, tipping zone, eviction-filing evidence, grant-text summary table (copy text, CSV) |
+| 4. Developer | Researcher | Methods, results, audits, new section 14 |
+
+Two limits
+1. Person-level agency predictions were trained on people who already contacted the agency. They are not applied to the public app. The public app shows only own-answer screening and the county HSAN card.
+2. The app-to-agency link needs consent, a secure handoff, agency agreements and pending data-use approval. The share step is a design mock-up: nothing is stored or sent.
+
+Other notes
+- County HSAN = probability of being a high eviction-filing county (cutoff 6.32 filings per 100 renter households). It is not homelessness.
+- Agency contact counts by county are not added (data-use approval pending).
+- Moved: county ranking by horizon and eviction/sentiment county views now sit in the County dashboard; the case log sits in the Agency case view.
+- No score or model changed from v16. v16 is unchanged.
+
+## New in v17: tabs restructured by who uses them
+| Tab | Who | Content |
+|---|---|---|
+| 1. Household app (public) | a person or household | own answers, lookalike screening from public Census Household Pulse data, county or borough HSAN card, "share with an agency" mock-up (design only) |
+| 2. Agency case view (staff) | agency staff | Situation score, Housing Agency prediction, homelessness-flag baseline, human sign-off, case log, optional loader for a shared household summary |
+| 3. County dashboard (managers and grant writers) | managers, grant writers | county HSAN score, rank, tipping zone, eviction-filing evidence, grant-text summary table (copy text and CSV) |
+| 4. Developer | researcher | methods, results, audits |
+
+- Household app asks for location in two steps: Pennsylvania (63 counties) or New York City (5 boroughs), then the county or borough. The two are kept separate; the card shows the rank in the combined list and within Pennsylvania or New York City. Place is not an input to the screening result.
+- Limit 1: the Housing Agency prediction and homelessness-flag baseline were trained on people who had already contacted an agency, so they are not shown in the public app.
+- Limit 2: the app-to-agency link needs consent, a secure handoff and agency agreements, and the data-use approval is pending. The share step is a design mock-up; nothing is stored or sent.
+- County HSAN score = STGNN + opinion dynamics, probability of a high eviction-filing county. It is not homelessness. Agency contact counts by county are not included (data-use approval pending).
+- Moved: county ranking by horizon and the LSC/sentiment county views go to the County dashboard; the case log goes to the Agency case view.
+- No score or model changed. v16 is unchanged.
 
 
+## New in v16
+- Individual tab, new block "Later contact with a homeless-services referral flag" (file ind-homeless.js, model data ind-homeless-data.js). Chance by 30, 60, 90, 180 and 365 days, a "higher than usual" yes or no per horizon (cutoff = the model's top 10 percent score), a time curve against the observed average of all contacts, and the median wait. Same form inputs as the v15 Housing Agency prediction; no new inputs.
+- The label is a later Housing Agency contact that carries a homeless-services referral flag. It is not confirmed homelessness. It is a baseline (full-history or intake-only XGBoost), not the HSAN score.
+- Test AUC, 2025 to 2026 (full-history XGBoost): 0.919, 0.917, 0.913, 0.905, 0.885 at 30, 60, 90, 180, 365 days (intake-only 0.897 to 0.870). At 90 days "higher than usual" caught about 55 percent of flagged contacts with about 25 percent precision. Scores ran above the observed rate. Details: Developer tab section 13 and analysis/v16_homeless/.
+- Caveats: about 90 percent of any-crisis contacts also carry the homeless flag, so results mirror the any-crisis model; the flag rate differs strongly by region (recording practice); people who never return are not seen in the time curve.
+- New county HSAN card under the person-level results, in a separate blue frame: the county STGNN + opinion-dynamics score for the selected county (probability of being a high eviction-filing county in 2025), rank and tipping zone. It is the same for everyone in the county. It is not an individual score and is not combined with the person-level results. (v15 had removed the HSAN score from this tab; the card is added on request and labeled as county level.)
+- Label fix: the Individual-tab number is called the Situation score everywhere (fix_situation_label.sh applied).
+- One change in ind-horizon.js: it now exposes window.HSAN_IND_FEATS (the input feature builder) so the new block uses the same inputs. No v15 score changed.
+- Data-use approval for the Pennsylvania agency file is still pending.
 
+---
+
+## Earlier: v15
+- The label "211" is now "Housing Agency" everywhere on the page (Individual tab form, result, tabs, notes, Developer tab text). Variable names in code are unchanged.
+- No score changed. The 211-based (now Housing Agency) prediction and the situation score give the same numbers as v14: 15 test cases match the Python export (largest absolute difference 1.7e-16).
+- The Individual tab does not show an HSAN score. It shows the situation score and the Housing Agency prediction. The HSAN score is the STGNN + opinion-dynamics score and is a county-level result. Neither Individual-tab score is called the HSAN score.
+- The data source is still the Pennsylvania 211 interaction file supplied by the researcher; only the on-screen name changed. Data-use approval for that file is still pending.
+- The Intake examples menu is replaced by three buttons: First-time caller, Returning caller, and Reset. The values filled are the same as before (invented, for demonstration).
+- Some older notes below still say "211"; they describe v13 and v14.
+
+---
+
+# HSAN Proof of Concept v14 (Individual tab redesign; "211" is called "Housing Agency" in v15)
+
+## New in v14
 The Individual tab is rebuilt as three steps: Intake, Result, Review. The computation code is unchanged from v13.
 
 - One shared intake form. County, income, and household size are entered once and feed both scores (before, the situation form and the 211 form repeated them).
 - A sticky status strip shows the situation band and score, the 90-day 211 score (with its multiple of the training average and the model used), and the review status.
-- A persistent two-block result, each block labeled: situation score (0 to 100, design assumptions, untuned) and Agency crisis-flag estimate at 30, 60, 90, 180, and 365 days (model estimate).
-- The Agency horizon chart is auto-scaled with a training-average tick and "x" multiples. It replaces the v13 fixed 0 to 33% capped bar.
+- A persistent two-block result, each block labeled: situation score (0 to 100, design assumptions, untuned) and 211 crisis-flag estimate at 30, 60, 90, 180, and 365 days (model estimate).
+- The 211 horizon chart is auto-scaled with a training-average tick and "x" multiples. It replaces the v13 fixed 0 to 33% capped bar.
 - A "Suggested next step" line and a Go to review button.
-- "Why this result" tabs (keyboard navigable): Situation score, Agency prediction (what-if bars), County context, History, Social what-if.
+- "Why this result" tabs (keyboard navigable): Situation score, 211 prediction (what-if bars), County context, History, Social what-if.
 - Review step holds the draft help text, copy button, and staff sign-off. Sign-off clears when any input changes.
 - Examples menu: first-time caller, returning caller with an eviction notice, and reset.
 - Long warnings and model text moved into "Read before use" and "More about the model" disclosures.
@@ -126,10 +183,18 @@ An optional card at the bottom of the Individual tab (`ind-profile.js`). It reco
 - Each tab has its own accent color (Individual teal, Agency blue, Developer purple, Household magenta). The risk-band colors (Low, Moderate, High, Urgent) and the amber warning boxes keep their meaning and were not changed. Colors are in the last block of `style.css`.
 - Hosting on GitHub Pages: the site is plain static files with relative paths and no build step. Put the contents of this folder at the repository root (or in `/docs`), then Settings > Pages > Deploy from a branch > select the branch and folder. Open `index.html` locally to test first.
 
-## Opinion-dynamics what-if 
+## Opinion-dynamics what-if (individual tab, new in v7)
 - Code: `od-individual.js`. Card at the bottom of the Individual tab; documented in Developer section 9.
 - Model: Friedkin-Johnsen update with optional bounded confidence and an action threshold (4 on a 1-5 scale, untuned).
 - Illustration only: all parameters are set by the user, none are fitted, and no housing help-seeking cohort has validated it.
 - It does not feed the HSAN score (STGNN + opinion dynamics at the county level) and does not change any recommendation.
 - Not for pressuring or labeling people; trained-staff review is required.
 - Estimating it from data needs repeated individual measures of the intention item, who influenced the person, and outcomes.
+
+
+## Household app update (request 170)
+- Two scores side by side: **Household HSAN score** (household level; percentile from a lookalike model on public Census Household Pulse data, 11 answers) and **County/Borough HSAN score** (STGNN + opinion dynamics). They are different models at different levels and are not comparable. A person-level STGNN + opinion-dynamics model is not built.
+- Removed the "What you get / do not get" box from the Household app.
+- Validation and the subgroup audit moved to the Developer page, section 15.
+- New flow: Step 1 answers and scores, Step 2 resources (electricity and heating, rental assistance and housing counseling, skills and jobs, food) with "suggested" tags from simple rules, Step 3 agency links for Pennsylvania or New York City, Step 4 optional share summary (design only; nothing is sent).
+- Share summary adds `suggested_resource_types`. All links are official pages that returned HTTP 200 from the build machine, except CareerOneStop (bot check blocked the automated test). Eligibility and funds vary; confirm on each site.

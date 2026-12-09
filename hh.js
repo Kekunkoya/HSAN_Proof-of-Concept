@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 var saved={};
-var H=window.HH,P=document.getElementById('p-hh');if(!H||!P)return;
+var H=window.HH,P=document.getElementById('hh-core');if(!H||!P)return;
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var pc=function(x,d){return x==null?'n/a':(x*100).toFixed(d||0)+'%'};
 var f3=function(x){return x==null?'n/a':x.toFixed(3)};
@@ -27,6 +27,7 @@ function bandOf(p){for(var i=0;i<H.bands.length;i++){if(p<H.bands[i].hi||i===H.b
 function pctile(s){var g=H.pctl_grid,i=0;while(i<100&&g[i+1]<=s)i++;if(s<=g[0])return 0;if(s>=g[100])return 100;
  return i+(s-g[i])/((g[i+1]-g[i])||1)}
 function label(q,v){for(var i=0;i<q.o.length;i++)if(q.o[i][0]===v)return q.o[i][1];return ''}
+function ord(n){var m=n%100,u=n%10;return n+((m>=11&&m<=13)?'th':u===1?'st':u===2?'nd':u===3?'rd':'th')}
 function score(){
  var x=[],used=[],lin=H.intercept,ct=[];
  Q.forEach(function(q){var v=(saved[q.f]==null?'':String(saved[q.f])),i=FI[q.f],sk=(v==='');
@@ -38,16 +39,18 @@ function traits(r){var X=r.x,g=function(f){return X[FI[f]]};
  return [[H.profile[0].label,g('INCOME')>=7],[H.profile[1].label,g('EXPNS_DIF')>=3],[H.profile[2].label,g('CURFOODSUF')>=3],[H.profile[3].label,g('WRKLOSSRV')>=1],[H.profile[4].label,g('ANYWORK')>=1],[H.profile[5]?H.profile[5].label:'',g('ENERGY')>=3],[H.profile[6]?H.profile[6].label:'',g('THHLD_NUMKID')>=1]].filter(function(t){return t[0]})}
 function render(){
  var r=score(),p=pctile(r.s),b=bandOf(p),n=r.used.filter(Boolean).length;
+ window.HH_LAST={pct:Math.round(p),lo:b.lo,hi:b.hi,rate:b.rate,answered:n,total:Q.length};
+ document.dispatchEvent(new CustomEvent('hh-render'));
  var col=p>=90?'#b91c1c':p>=80?'#b45309':p>=70?'#a16207':'#166534';
- var h='<h2>Household lookalike screen (public survey data)</h2>';
- h+='<div class="warn"><b>Separate from the HSAN score.</b> The county HSAN score is the STGNN + opinion-dynamics model on the 70-unit county panel. This tab is a household-level lookalike model trained on public Census Household Pulse Survey renter responses (2022 to 2024). It is not PA Housing Agency data, not a casework tool, and does not use race, ethnicity, gender, age, veteran status or language as inputs.</div>';
+ var h='<h2>Household HSAN score (household level)</h2>';
+ h+='<div class="warn"><b>Two HSAN scores, two levels.</b> The household HSAN score below is a household-level lookalike model trained on public Census Household Pulse Survey renter responses (2022 to 2024). The county or borough HSAN score (blue card above) is the STGNN + opinion-dynamics model on the county panel. They are different models at different levels, so their numbers are not comparable. Neither is Housing Agency data, a decision, or a casework tool. Race, ethnicity, gender, age, veteran status, language and place are not inputs to the household score.</div>';
  h+='<p class="lead">Idea: renters who are already behind on rent show a recognizable pattern of answers. The model checks how closely a household\'s answers resemble that pattern and reports where it ranks among Pennsylvania and New York renters.</p>';
  h+='<div class="grid g2" style="align-items:start"><div class="card"><h3 style="margin-top:0">Household answers</h3><p class="note">Every item is optional. Skipped items use the typical (median) answer. The result is more reliable when more items are answered.</p>';
  h+='<p style="margin:0 0 4px">';PRE.forEach(function(p,i){h+='<button class="act sec" type="button" data-pre="'+i+'" style="margin:0 6px 6px 0">'+esc(p[0])+'</button>'});h+='</p><p class="note">Examples are illustrative answer sets, not real households.</p>';
  Q.forEach(function(q){h+=sel(q)});
  h+='<p style="margin-top:12px"><button class="act sec" id="hh-reset" type="button">Reset</button></p></div>';
  h+='<div class="card green" aria-live="polite"><h3 style="margin-top:0">Result</h3>';
- h+='<div class="kpi"><div><b style="color:'+col+'">'+Math.round(p)+'th</b><span>percentile among PA and NY renters</span></div><div><b>'+pc(b.rate,0)+'</b><span>of PA/NY renters in this score band were behind on rent ('+b.lo+'th to '+b.hi+'th)</span></div><div><b>'+n+' of '+Q.length+'</b><span>items answered</span></div></div>';
+ h+='<div class="kpi"><div><b style="color:'+col+'">'+ord(Math.round(p))+'</b><span>household HSAN score: percentile among PA and NY renters (100 = most like renters behind on rent)</span></div><div><b>'+pc(b.rate,0)+'</b><span>of PA/NY renters in this score band were behind on rent ('+b.lo+'th to '+b.hi+'th)</span></div><div><b>'+n+' of '+Q.length+'</b><span>items answered</span></div></div>';
  h+='<p class="note">Reference: '+pc(H.pa_ny_rate,1)+' of PA and NY renters in the survey were behind on rent (weighted; n = '+H.pa_ny_n.toLocaleString('en-US')+', '+H.pa_ny_behind+' behind). The band rate is an observed share in the survey, not a probability for this household.</p>';
  h+='<h3>Band rates (observed, PA + NY renters)</h3><table><tr><th>Score band</th><th>Renters (n)</th><th>Behind on rent</th><th></th></tr>';
  H.bands.forEach(function(x){var on=x===b;h+='<tr'+(on?' style="background:#dcfce7;font-weight:bold"':'')+'><td>'+x.lo+'th to '+x.hi+'th</td><td>'+x.n.toLocaleString('en-US')+'</td><td>'+pc(x.rate,1)+'</td><td><span class="bar" style="width:'+Math.round(x.rate*220)+'px"></span></td></tr>'});
@@ -64,13 +67,13 @@ function render(){
  h+='<h3>Lookalike profile: renters behind on rent versus not (PA + NY, weighted)</h3><table><tr><th>Characteristic</th><th>Behind on rent</th><th>Not behind</th></tr>';
  H.profile.forEach(function(x){h+='<tr><td>'+esc(x.label)+'</td><td>'+pc(x.behind,0)+'</td><td>'+pc(x.notbehind,0)+'</td></tr>'});
  h+='</table>';
- h+=valid();
  h+=limits();
  P.innerHTML=h;
  Array.prototype.forEach.call(P.querySelectorAll('select'),function(s){s.addEventListener('change',function(){var id=s.id;saved[id.slice(3)]=s.value;render();var e=document.getElementById(id);if(e)e.focus()})});
  Array.prototype.forEach.call(P.querySelectorAll('button[data-pre]'),function(b){b.addEventListener('click',function(){var v=PRE[+b.getAttribute('data-pre')][1];saved={};Object.keys(v).forEach(function(k){saved[k]=String(v[k])});render()})});
  document.getElementById('hh-reset').addEventListener('click',function(){saved={};render()});
 }
+window.HH_VALID=function(){return valid()};
 function valid(){
  var h='<h3>Validation on held-out survey data</h3><p class="note">Weighted AUC (area under the ROC curve). S1 is the strict test: train on all states except PA and NY (2022 to 2023), test on PA and NY in 2024. S2: train outside PA/NY, test on PA and NY, all waves. S3: train 2022 to 2023, test 2024, all states. Deployed model = logistic regression. 95% bootstrap intervals are in the figure file.</p><div class="scroll"><table><tr><th>Split</th><th>Model</th><th>Test n</th><th>Behind</th><th>AUC</th><th>95% CI</th></tr>';
  H.results.forEach(function(x){h+='<tr><td>'+esc(x.split.split(':')[0])+'</td><td>'+esc(x.model)+'</td><td>'+x.n_test.toLocaleString('en-US')+'</td><td>'+x.pos.toLocaleString('en-US')+'</td><td>'+f3(x.auc)+'</td><td>'+(x.auc_lo==null?'':f3(x.auc_lo)+' to '+f3(x.auc_hi))+'</td></tr>'});

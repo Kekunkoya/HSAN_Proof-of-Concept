@@ -13,7 +13,7 @@ var ITEMS={
  hap:[['p-h1','I am satisfied with my life as a whole right now.']],
  fam:[['p-f1','I understand the steps of the eviction process and my rights in it.']]};
 var html='<div class="card" id="i-prof" style="margin-top:18px"><h2 style="margin-top:0">Individual resilience, history and well-being profile (pilot, new in v7)</h2>'+
-'<p class="lead">Some people have moved often or been through eviction before; others are new to the process. Some face the same pressure with more stress, less sense of purpose, or lower life satisfaction. This optional module records those individual factors and shows them as a profile next to the HSAN score. <b>It is not part of the score and it predicts nothing yet</b>: no individual-level outcome data exist to fit it, and no validated tipping thresholds were found in the literature.</p>'+
+'<p class="lead">Some people have moved often or been through eviction before; others are new to the process. Some face the same pressure with more stress, less sense of purpose, or lower life satisfaction. This optional module records those individual factors and shows them as a profile next to the Situation score. <b>It is not part of the score and it predicts nothing yet</b>: no individual-level outcome data exist to fit it, and no validated tipping thresholds were found in the literature.</p>'+
 '<div class="grid g2"><div>'+
 '<h3 style="margin-top:0">A. Housing history (what has happened)</h3>'+
 '<label for="p-mv">Moves in the past 24 months</label><select id="p-mv"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4 or more</option></select>'+

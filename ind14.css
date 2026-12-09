@@ -1,4 +1,4 @@
-/* HSAN PoC : Individual tab layout (Intake, Result, Review) */
+/* HSAN PoC v15: Individual tab layout (Intake, Result, Review) */
 #p-ind{--i14-nav:46px}
 .i14-title{margin:0 0 6px}
 .i14-steps{list-style:none;display:flex;gap:10px;margin:0 0 10px;padding:0;flex-wrap:wrap}
@@ -86,3 +86,41 @@
 @media(max-width:560px){.i14-cols{grid-template-columns:minmax(0,1fr)}.i14-hr{grid-template-columns:52px minmax(0,1fr) 70px}.i14-wr{grid-template-columns:minmax(0,1fr) 64px}.i14-hv,.i14-hr b{white-space:normal}}
 .i14-right{grid-template-columns:minmax(0,1fr)}
 .i14-left,.i14-right{min-width:0}
+
+/* HSAN PoC v16: county HSAN card and homelessness-flag baseline */
+#v16-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:14px 0}
+.v16-cty{border:2px solid #1d4ed8;background:#eff4ff;border-radius:8px;padding:10px 14px;min-width:0}
+.v16-cty h4{margin:0 0 6px;font-size:14.5px;color:#1e3a8a}
+.v16-cty .i14-tag{border-color:#1d4ed8;color:#1e3a8a}
+.v16-big{font-size:15px;margin:4px 0}.v16-big b{font-size:26px;color:#1e3a8a;margin-right:6px}
+.v16-hl{border:1px solid var(--g4);background:var(--g5);border-radius:8px;padding:10px 14px;min-width:0}
+.v16-hl h4{margin:0 0 6px;font-size:14.5px;color:var(--g1)}
+.v16-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.v16-svg{width:100%;height:auto;background:#fff;border:1px solid var(--g4);border-radius:6px}
+.v16-tab{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0;display:block;overflow-x:auto}
+.v16-tab th,.v16-tab td{border:1px solid var(--g4);padding:4px 8px;text-align:left;white-space:nowrap}
+.v16-tab th{background:#eef5ee;color:var(--g1)}
+.v16-yes{color:#b45309}
+@media(max-width:960px){.v16-two{grid-template-columns:minmax(0,1fr)}}
+
+/* v17 */
+.v17-app,.v17-share,.v17-load,.v17-grant{background:#f6faf6;border:1px solid #cfe3cf;border-radius:8px;padding:12px 14px;margin:10px 0}
+.v17-app h3,.v17-share h3,.v17-load h3,.v17-grant h3{margin:0 0 6px;color:#14532d}
+.v17-app textarea,.v17-share textarea,.v17-load textarea,.v17-grant textarea{width:100%;box-sizing:border-box;font-family:inherit;font-size:.85rem}
+.v17-grant table{width:100%;border-collapse:collapse;font-size:.85rem;display:block;overflow-x:auto}
+.v17-grant th,.v17-grant td{border:1px solid #cfe3cf;padding:4px 6px;text-align:left}
+.v17-grant th{background:#eef5ee}
+.v17-share label{display:block;margin:4px 0}
+.sec-body>table{display:block;overflow-x:auto;max-width:100%}
+#hz-out,#lsc-hh{overflow-x:auto;max-width:100%}
+#hz-out>table{display:block;overflow-x:auto}
+
+/* v17 */
+.v17-app,.v17-share,.v17-load,.v17-grant{padding:14px 16px}
+.v17-app select,.v17-grant select{max-width:100%}
+.v17-share textarea,.v17-load textarea,.v17-grant textarea{width:100%;box-sizing:border-box;font-family:Consolas,Menlo,monospace;font-size:12px}
+.v17-grant table{width:100%;border-collapse:collapse;font-size:13px}
+.v17-grant th,.v17-grant td{border:1px solid #cfe0cf;padding:4px 6px;text-align:left}
+.v17-grant th{background:#eef5ee;color:#14532d}
+.v17-grant .tw,.v17-app .tw{overflow-x:auto}
+@media(max-width:600px){.v17-app .grid.g2{grid-template-columns:1fr}}

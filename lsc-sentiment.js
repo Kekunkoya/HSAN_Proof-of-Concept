@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var L=window.LSC,HHP=document.getElementById('p-hh'),DVP=document.getElementById('p-dev');if(!L||!HHP||!DVP)return;
+var L=window.LSC,HHP=document.getElementById('p-ag'),DVP=document.getElementById('p-dev');if(!L||!HHP||!DVP)return;
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var f3=function(x){return x==null?'n/a':x.toFixed(3)};
 var f0=function(x){return x==null?'n/a':x.toFixed(0)};
@@ -23,7 +23,7 @@ var hA='<hr style="margin:28px 0"><h2 id="sec-lsc-hh">Public survey and eviction
 '<h3>Data used (D1 to D5 and sentiment)</h3><table><thead><tr><th>Layer</th><th>Variables</th><th>Grain</th><th>Status</th></tr></thead><tbody>'+
 srcRows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'+
 '';
-var hB='<h3 id="sec-lsc-dev">10. LSC eviction data, five domains and sentiment-informed opinion dynamics (v8 run)</h3><p class="lead">Rolling-origin test on 70 units (65 PA counties and 5 NYC boroughs), trained through year T-1 and tested on year T. The HSAN configuration is the STGNN + opinion-dynamics model; the other rows are baselines and ablations. Data used and the household-facing inputs are in the Household tab.</p>'+
+var hB='<h3 id="sec-lsc-dev">10. LSC eviction data, five domains and sentiment-informed opinion dynamics (v8 run)</h3><p class="lead">Rolling-origin test on 70 units (65 PA counties and 5 NYC boroughs), trained through year T-1 and tested on year T. The HSAN configuration is the STGNN + opinion-dynamics model; the other rows are baselines and ablations. Data used and the county inputs are in the County dashboard.</p>'+
 '<h3>Results: pooled test years 2021 to 2023 (n = 200 unit-years, 68 positives)</h3><p class="note">Label: next-year filing rate above the 6.32 per 100 renter households cutoff. Intervals: county-cluster bootstrap, 1,000 draws. Ten seeds per neural model.</p>'+
 resTable(L.pooled,'auc_pooled','ci_lo','ci_hi',[['2021','auc_test_t2021'],['2022','auc_test_t2022'],['2023','auc_test_t2023']])+
 '<h3>Results: 2022 to 2023 only (n = 134, 46 positives)</h3>'+
